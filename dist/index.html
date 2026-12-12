@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fffefa" />
+    <style>html.dark{background:var(--bg,#171717);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}</style>
+    <script>
+      // Paint the correct canvas even while the bundle and lesson index are loading.
+      ;(() => {
+        let mode
+        try {
+          const saved = JSON.parse(localStorage.getItem('mizan.1') || '{}')
+          mode =
+            saved.theme ??
+            (typeof saved.dark === 'boolean' ? (saved.dark ? 'night' : 'light') : 'system')
+        } catch {}
+        if (
+          mode === 'night' ||
+          (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        ) {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').content = '#191817'
+        }
+      })()
+    </script>
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <title>Mizan · HMGS Çalışma Alanı</title>
+    <link rel="icon" href="./mizan.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="module" crossorigin src="./assets/index-Bb648Lt7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BWUkC_fQ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
